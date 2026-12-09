@@ -19,7 +19,7 @@
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:#060f22;color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none}
 .stage{position:fixed;inset:0;display:grid;place-items:center}
-.phone{position:relative;width:min(100vw,calc(100svh*9/16));height:min(100svh,calc(100vw*16/9));overflow:hidden;background:var(--g3)}
+.phone{position:relative;width:100vw;height:100vh;height:100svh;height:100dvh;overflow:hidden;background:var(--g3)}
 @media(min-width:700px){.phone{height:min(94svh,860px);width:calc(min(94svh,860px)*9/16);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.5)}}
 .bars{position:absolute;z-index:5;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:4px}
 .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
@@ -27,8 +27,9 @@ html,body{height:100%;background:#060f22;color:var(--ink);font:16px/1.45 Archivo
 .bars i.done b{width:100%}
 .top{position:absolute;z-index:5;top:calc(max(10px,env(safe-area-inset-top)) + 12px);left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
 .top button{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.25)}
-.slide{position:absolute;inset:0;padding:78px 26px 34px;display:none;flex-direction:column;gap:14px}
-.slide.on{display:flex}
+.slide{position:absolute;inset:0;padding:calc(60px + env(safe-area-inset-top)) 22px calc(22px + env(safe-area-inset-bottom));display:none;overflow:hidden}
+.slide.on{display:block}
+.in{display:flex;flex-direction:column;gap:14px;height:100%;transform-origin:0 0}
 .k{font-weight:700;font-size:15px;opacity:.85}
 .big{font-weight:900;font-stretch:66%;font-size:clamp(64px,24vw,124px);line-height:.88;letter-spacing:-.02em}
 .mid{font-weight:900;font-stretch:72%;font-size:clamp(34px,11vw,54px);line-height:.98;letter-spacing:-.01em}
@@ -110,6 +111,7 @@ html,body{height:100%;background:#060f22;color:var(--ink);font:16px/1.45 Archivo
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.ico *,.garland .fl{animation:none!important;opacity:1!important}}
 .evr>div{grid-template-columns:96px 1fr}.evr svg{width:96px;height:96px}.evr b{font-size:32px}.evr span{font-size:18px}
+.in>*:not(.leek){position:relative;z-index:1}
 .leek{position:absolute;right:-30px;bottom:-20px;width:72%;pointer-events:none}
 .start{all:unset;cursor:pointer;margin-top:8px;align-self:flex-start;background:#fff;color:var(--g3);font-weight:800;padding:14px 22px;border-radius:999px}
 .hint{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:13px;opacity:.7}
@@ -166,12 +168,16 @@ const S=[
  {c:'c-g2',d:10,h:AW('Prêmios do ano (3/3)',[["⚡", "Responde tudo", "Maicon", "3.033 respostas em até 1 hora"], ["🦉", "Corujão (0h–5h)", "Louren", "424 mensagens de madrugada"], ["🌅", "Madrugador (5h–9h)", "Gruber", "372 mensagens cedinho"], ["🏓", "Risadas no ano", "Todos", "2.252 kkkk no grupo"]])},
  {c:'c-pink',h:`<span class="k">Um mistério de 2026</span><div class="big pop">0</div><p class="t">vezes que o Maicon digitou "kkk" no grupo neste ano.</p><p class="quote pop">Em compensação, mandou 178 "hehe".</p>`},
  {c:'c-pale',d:9,h:`<span class="k">Palavras do ano</span><div class="mid pop">"gente"</div><div class="chips">${['gente','casa','tempo','jogo','osso','pingas','jogar','demais','foda','amanhã','bagulho','vish','chegar','hora','time'].map(w=>`<span>${w}</span>`).join('')}</div><div class="names">${[['Maicon','vish · oloko · hehe'],['Louren','gente · bagulho'],['Gruber','jogo · pingas · seloko'],['Alan','amanhã · osso · sehloko']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`},
+ {c:'c-g',d:10,h:`<span class="k">A mensagem mais repetida</span><div class="big pop">"sim"</div><p class="t">A mensagem inteira que mais apareceu no grupo em 2026.</p>${[["sim", "111×", "Maicon (44) e Gruber (30)"], ["vish", "98×", "Maicon (74)"], ["mano", "90×", "Louren (61)"], ["Localização em tempo real", "86×", "o ritual de sábado"], ["hehe", "83×", "Maicon (82), claro"], ["bom dia", "63×", "Gruber (31)"]].map(([t,n,w],i)=>`<div class="tp"><em>${i+1}</em><b>"${t}"</b><b>${n}</b><span>${w}</span></div>`).join('')}<p class="s">Sem contar o kkkk sozinho, que apareceu 1.444 vezes.</p>`},
  {c:'c-g2',h:`<span class="k">Os dias mais falados</span><div class="mid pop">30 de agosto</div><p class="t">330 mensagens num domingo.</p><div class="grow"></div>${bars([['30/08',330],['06/03',320],['14/04',251]],'')}`},
+ {c:'c-g2',d:9,h:`<span class="k">A maior sequência do ano</span><div class="pop">${av('Louren','avbig')}</div><div class="big pop">20</div><p class="t">mensagens seguidas do Louren, em 22 de abril, contando a história do tio que sentou do lado dele no cinema pedindo dinheiro.</p><div class="grow"></div><p class="s">Maior sequência de cada um em 2026:</p>${bars([['Louren',20],['Alan',18],['Gruber',16],['Maicon',14]])}`},
  {c:'c-g',h:`<span class="k">Desde 17 de abril de 2025</span><div class="big pop">29.174</div><p class="t">mensagens em 601 dias de grupo. O pódio de todos os tempos:</p><div class="grow"></div>${bars([['Louren',7942],['Gruber',7464],['Maicon',7344],['Alan',6423]])}`},
  {c:'c-pink',d:0,h:`<span class="k">Fim</span><div class="big pop">Sábado tem?</div><p class="t pop">Até 2027, na mesa da Joy.</p><button class="start pop" id="again">Ver de novo</button><p class="s" style="margin-top:auto">Contado a partir do export do WhatsApp, de 1º/01 a 09/12/2026. Áudios e Meta AI não entram.</p>`}
 ];
 const box=document.getElementById('slides'),barsEl=document.getElementById('bars'),pp=document.getElementById('pp');
-box.innerHTML=S.map(s=>`<section class="slide ${s.c}">${s.h}</section>`).join('');
+box.innerHTML=S.map(s=>`<section class="slide ${s.c}"><div class="in">${s.h}</div></section>`).join('');
+// se o conteúdo não couber na tela, encolhe o story inteiro até caber
+const fit=e=>{const n=e.firstElementChild;let z=1;const set=v=>{n.style.transform=v<1?`scale(${v})`:'';n.style.width=v<1?(100/v)+'%':'';n.style.height=v<1?(100/v)+'%':''};set(1);for(let k=0;k<10&&n.scrollHeight>n.clientHeight+1&&z>.5;k++){z=Math.max(.5,z*Math.min(.97,n.clientHeight/n.scrollHeight));set(z)}};
 barsEl.innerHTML=S.map(()=>'<i><b></b></i>').join('');
 const els=[...box.children],segs=[...barsEl.children];
 let cur=0,t0=0,elapsed=0,paused=false,raf=0;
@@ -181,7 +187,7 @@ function show(i){
   document.getElementById('phone').dataset.t=S[cur].c;
   els.forEach((e,k)=>e.classList.toggle('on',k===cur));
   segs.forEach((s,k)=>{s.classList.toggle('done',k<cur);s.firstChild.style.width=k<cur?'100%':'0'});
-  const e=els[cur];
+  const e=els[cur];fit(e);setTimeout(()=>fit(e),400);
   e.querySelectorAll('.bar i,.cols i').forEach(x=>{x.style.transition='none';x.style.width=x.dataset.w?'0':'';x.style.height=x.dataset.h?'0':''});
   requestAnimationFrame(()=>requestAnimationFrame(()=>e.querySelectorAll('.bar i,.cols i').forEach(x=>{x.style.transition='';if(x.dataset.w)x.style.width=x.dataset.w+'%';if(x.dataset.h)x.style.height=x.dataset.h+'%'})));
   elapsed=0;t0=performance.now();
@@ -192,8 +198,7 @@ function tick(now){
   if(!paused&&d){elapsed+=now-t0;
     segs[cur].firstChild.style.width=Math.min(100,elapsed/d*100)+'%';
     if(elapsed>=d){if(cur<S.length-1)show(cur+1);else{paused=true;setPP()}}}
-  t0=now;addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1),10);if(n>0&&n<=S.length&&n-1!==cur)show(n-1)});
-raf=requestAnimationFrame(tick);
+  t0=now;raf=requestAnimationFrame(tick);
 }
 function setPP(){pp.textContent=paused?'▶':'❚❚';pp.setAttribute('aria-label',paused?'Continuar':'Pausar')}
 let hold=0,held=false;
@@ -210,6 +215,8 @@ document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e
 document.querySelector('.tap').style.pointerEvents='auto';
 // os botões dos cartões de início e fim ficam acima da área de toque
 const lift=()=>document.querySelectorAll('.start').forEach(b=>{b.style.position='relative';b.style.zIndex=6});lift();
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1),10);if(n>0&&n<=S.length&&n-1!==cur)show(n-1)});
+addEventListener('resize',()=>fit(els[cur]));addEventListener('load',()=>fit(els[cur]));document.querySelectorAll('img').forEach(i=>i.addEventListener('load',()=>fit(els[cur])));if(document.fonts)document.fonts.ready.then(()=>fit(els[cur]));
 const h=parseInt(location.hash.slice(1),10);show(h>0&&h<=S.length?h-1:0);
 raf=requestAnimationFrame(tick);
 }
