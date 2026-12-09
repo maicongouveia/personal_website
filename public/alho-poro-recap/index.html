@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Toalho-poró · Retrospectiva 2026</title>
+<title>Alho-poró · Retrospectiva 2026</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="A retrospectiva 2026 do grupo Toalho-poró, em stories.">
-<meta property="og:title" content="Toalho-poró · Retrospectiva 2026">
-<meta property="og:description" content="23.541 mensagens, 120 nomes de grupo, 10 rolês e um Outback que nunca aconteceu.">
+<meta name="description" content="A retrospectiva 2026 do grupo Alho-poró, em stories.">
+<meta property="og:title" content="Alho-poró · Retrospectiva 2026">
+<meta property="og:description" content="23.541 mensagens, 120 trocas de nome, 10 rolês e um Outback que nunca aconteceu.">
 <meta name="theme-color" content="#123318">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
-/* Stories de fim de ano do grupo Toalho-poró: cartões verticais 9:16, um dado por tela,
+/* Stories de fim de ano do grupo Alho-poró: cartões verticais 9:16, um dado por tela,
    verde alho-poró + rosa toalha, Archivo condensado nos números. */
 :root{--g1:#2f7d32;--g2:#17451c;--g3:#123318;--pale:#e4f2bd;--pink:#ff5c8a;--lime:#d6f36b;--ink:#fff}
 *{box-sizing:border-box;margin:0}
@@ -82,7 +82,7 @@ html,body{height:100%;background:#07170a;color:var(--ink);font:16px/1.45 Archivo
 <body>
 <div class="stage"><div class="phone" id="phone">
   <div class="bars" id="bars"></div>
-  <div class="top"><span>Toalho-poró · 2026</span><button id="pp" aria-label="Pausar">❚❚</button></div>
+  <div class="top"><span>Alho-poró · 2026</span><button id="pp" aria-label="Pausar">❚❚</button></div>
   <div id="slides"></div>
   <div class="tap"><div class="l" id="prev"></div><div class="r" id="next"></div></div>
 </div></div>
@@ -94,13 +94,19 @@ const cols=(arr,labs)=>{const mx=Math.max(...arr),pk=arr.indexOf(mx);return `<di
 const LEEK=`<svg class="leek" viewBox="0 0 400 300" aria-hidden="true"><g transform="rotate(-18 200 160)"><rect x="150" y="10" width="34" height="120" rx="12" fill="#3f9b3a"/><rect x="186" y="0" width="34" height="132" rx="12" fill="#2f7d32"/><rect x="222" y="16" width="30" height="116" rx="12" fill="#56b24a"/><rect x="160" y="120" width="84" height="150" rx="34" fill="#f4f7e8"/><rect x="160" y="120" width="30" height="150" rx="20" fill="#dfe8c6"/><rect x="132" y="150" width="140" height="78" rx="14" fill="#ff5c8a"/><rect x="132" y="164" width="140" height="10" fill="#fff" opacity=".85"/><rect x="132" y="204" width="140" height="10" fill="#fff" opacity=".85"/><rect x="132" y="150" width="20" height="78" rx="10" fill="#e0426f"/><path d="M176 270 q-6 18 -16 24 M196 270 q0 20 -4 28 M216 270 q8 16 18 22" stroke="#e4f2bd" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg>`;
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const S=[
- {c:'c-g',d:0,h:`${LEEK}<span class="k pop">Retrospectiva 2026</span><div class="big pop">Toalho-<br>poró</div><p class="t pop">O ano do grupo em ${'stories'}. Toque na direita para avançar e na esquerda para voltar. Segure para pausar.</p><button class="start pop" id="go">Começar</button>`},
+ {c:'c-g',d:0,h:`${LEEK}<span class="k pop">Retrospectiva 2026</span><div class="big pop">Alho-<br>poró</div><p class="t pop">O ano do grupo em ${'stories'}. Toque na direita para avançar e na esquerda para voltar. Segure para pausar.</p><button class="start pop" id="go">Começar</button>`},
  {c:'c-dark',h:`<span class="k">Em 2026 o grupo mandou</span><div class="big pop">23.541</div><div class="mid pop">mensagens</div><p class="t pop">Teve conversa em 333 dos 343 dias do ano. Dá umas 69 por dia.</p>`},
  {c:'c-pale',h:`<span class="k">Quem mais falou</span><div class="mid pop">Gruber</div><p class="t">4.468 mensagens, 19% de tudo. O Maicon ficou em 5º.</p><div class="grow"></div>${bars([['Gruber',4468],['Louren',4268],['Alan',3627],['Daniel',3196],['Maicon',2266],['Alex',2066],['Zé',1357],['Arthur',816],['Pavam',583]])}`},
  {c:'c-pink',h:`<span class="k">O mês mais agitado</span><div class="big pop">junho</div><p class="t">3.979 mensagens. Mês de Copa do Mundo, de bolão e de Neymar (citado 51 vezes no ano).</p><div class="grow"></div>${cols([1922,2500,1501,1398,1680,3979,3403,1298,1509,1542,2052,757],MES)}`},
  {c:'c-g2',h:`<span class="k">A hora do grupo</span><div class="big pop">16h</div><p class="t">O pico é às 16h e o dia preferido é domingo. De madrugada (0h às 5h) ainda saíram 1.453 mensagens.</p><div class="grow"></div>${cols([1004,305,106,22,16,24,41,129,310,677,882,1761,1540,1482,1452,1476,2493,1533,1746,1339,1185,1354,1306,1358],[...Array(24)].map((_,i)=>i%6?'':i+'h'))}`},
  {c:'c-g',h:`<span class="k">Maior sequência sem silêncio</span><div class="big pop">94 dias</div><p class="t pop">De 1º de maio a 2 de agosto, todo santo dia alguém mandou mensagem.</p>`},
  {c:'c-pink',h:`<span class="k">O dia mais caótico: 1º de fevereiro</span><div class="big pop">1.051</div><p class="t">mensagens num único domingo. Quase tudo foi Louren e Gruber mandando mídia e marcando a Meta AI sem parar.</p><p class="quote pop">Ela respondeu mais de 130 vezes até soltar um "já deu!".</p>`},
+ {c:'c-pink',h:`<span class="k">Nome do grupo em 2026</span><div class="big pop">0</div><div class="mid pop">trocas</div><p class="t">Pela primeira vez desde 2020, o nome não mudou nenhuma vez no ano. Ficou <b>Toalho-poró</b>, do Louren, desde 8 de dezembro de 2025.</p><p class="quote pop">Mas a gente é e sempre vai ser o Alho-poró.</p>`},
+ {c:'c-pale',h:`<span class="k">Desde 2020 o nome mudou</span><div class="big pop">120</div><div class="mid pop">vezes</div><p class="t">Quase metade foi obra do Alan. O Alho-poró nasceu em 22/11/2020 ("Alho poró tilta", do Gruber) e voltou em 19 versões.</p><div class="grow"></div>${bars([['Alan',57],['Zé',29],['Gruber',18],['Louren',8],['Maicon',4],['Ettore',3]])}`},
+ {c:'c-g2',d:10,h:`<span class="k">A guerra dos nomes: 22/10/2020</span><div class="mid pop">9 nomes em 12 minutos</div><div class="list">${[['09:42','Cagada do cogu 🤝🏻 Alan'],['09:43','Cogu lovers'],['09:44','Alão a favor da impunidad'],['09:44','Alão defensor do cogu'],['09:45','Meri meri pfff'],['09:49','Corrida mamada'],['09:51','Corrida mamada 🤝 Zé'],['09:53','Ídolos safados 🤝 Alan'],['09:54','Corrida mamada 🤝 Zé']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div><p class="s">No total, 17 nomes não duraram nem 1 minuto.</p>`},
+ {c:'c-dark',d:11,h:`<span class="k">120 trocas, os nomes que marcaram</span><div class="mid pop">Mas de coração, Alho-poró</div><div class="names">${[['Badarants','2020 · 37 dias'],['GRUPO DE LER ARTIGO','6 min'],['Grupo Valorant','1 min'],['Feira de tiltados','5 dias'],['Ñ pode falar de Cyberpunk','1 min'],['AGUA AREIA PISCINA','6 meses'],['Maicon não está digitando','2 h'],['Copa-poró','39 dias'],['Alho-poró','8 meses'],['Toalhô-parô','13 meses 👑'],['Torcida do Flamengo','6 h'],['Toalho-poró','12 meses e contando']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`},
+ {c:'c-g',h:`<span class="k">Recorde em jogo</span><div class="mid pop">Toalhô-parô durou 407 dias</div><p class="t">É o nome mais longo da história, de outubro de 2024 a novembro de 2025.</p><p class="t">O Toalho-poró está com 366 dias.</p><p class="quote pop">Se ninguém mexer, bate o recorde em 19 de janeiro de 2027.</p>`},
+
  {c:'c-dark',d:10,h:`<span class="k">Assuntos do ano</span><div class="mid pop">A Copa ganhou de lavada</div>${[['Copa do Mundo e bolão','~450','Daniel, Gruber, Louren'],['Joguinhos diários (RNGdle, termo)','~370','Gruber, Alan, Maicon'],['Futebol de clube','~320','Louren, Alan, Alex'],['Games: GTA VI, Forza, CS','~280','Alan, Daniel'],['IA e tecnologia','~230','Daniel, Louren, Gruber'],['Rolês e comida','~230','Daniel, Gruber, Louren'],['Zoeira com a Meta AI','~200','Louren']].map(([t,n,w],i)=>`<div class="tp"><em>${i+1}</em><b>${t}</b><b>${n}</b><span>quem puxou: ${w}</span></div>`).join('')}`},
  {c:'c-g2',d:10,h:`<span class="k">Prêmios do ano (1/2)</span><div class="aw">${[['Quem mais puxa assunto','Alan','122 conversas começadas'],['Rei da mídia','Louren','1.073 fotos e vídeos'],['Curador de links','Daniel','122 links'],['Quem mais ri','Louren','13,5% com kkk'],['Maior kkkk do ano','Louren','1.420 letras k seguidas'],['Mais curioso','Daniel','409 perguntas']].map(([a,b,c])=>`<div class="pop"><small>${a}</small><b>${b}</b><span>${c}</span></div>`).join('')}</div>`},
  {c:'c-g',d:10,h:`<span class="k">Prêmios do ano (2/2)</span><div class="aw">${[['Textão','Daniel','48 caracteres por msg'],['Editor-chefe','Daniel','63 mensagens editadas'],['Responde tudo','Gruber','2.320 respostas em até 1h'],['Corujão (0h–5h)','Gruber','282 msgs de madrugada'],['Madrugador (5h–9h)','Alan','112 msgs cedinho'],['Liga do RNGdle','Gruber','51 resultados postados']].map(([a,b,c])=>`<div class="pop"><small>${a}</small><b>${b}</b><span>${c}</span></div>`).join('')}</div>`},
@@ -111,7 +117,6 @@ const S=[
  {c:'c-g',d:11,h:`<span class="k">Encontros do ano</span><div class="mid pop">10 rolês</div><div class="list">${[['23/01','Aniversário do Alan'],['03/05','Boliche'],['23/05','Quermesse'],['07/06','Quermesse'],['13/06','Aniversário do Gruber: churrasco'],['05/07','Copa na casa do Louren'],['26/07','Aniversário do Ettore: churrasco'],['18/09','Rodízio na Villagio'],['16/11','Aniversário do Daniel'],['29/11','Vôlei (virou grupo próprio)']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`},
  {c:'c-pink',h:`<span class="k">O rolê que não aconteceu</span><div class="mid pop">O Outback do campeão</div><p class="t">Prêmio do bolão da Copa, remarcado desde julho.</p><p class="quote pop">"Meu Deus isso ainda não rolou" (Maicon, 4 de dezembro)</p><p class="t">Agora a ideia é juntar com uma confra do Alho. O Rascal entrou na disputa.</p>`},
  {c:'c-pale',h:`<span class="k">Palavras do ano</span><div class="mid pop">"rngdle"</div><div class="chips">${['rngdle','jogo','copa','jogar','gente','foda','parece','todos','melhor','alguém','time','novo','casa','caras','bolão'].map(w=>`<span>${w}</span>`).join('')}</div>`},
- {c:'c-dark',d:11,h:`<span class="k">Este grupo já teve 120 nomes</span><div class="mid pop">Alan trocou 57 vezes</div><div class="names">${[['Badarants','2020 · 37 dias'],['GRUPO DE LER ARTIGO','6 min'],['Grupo Valorant','1 min'],['Feira de tiltados','5 dias'],['Ñ pode falar de Cyberpunk','1 min'],['AGUA AREIA PISCINA','6 meses'],['Maicon não está digitando','2 h'],['Copa-poró','39 dias'],['Alho-poró','8 meses'],['Toalhô-parô','13 meses 👑'],['Torcida do Flamengo','6 h'],['Toalho-poró','12 meses e contando']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`},
  {c:'c-g2',d:9,h:`<span class="k">Hall da fama das tretas (desde 2020)</span><div class="mid pop">A treta do pecorino</div><p class="t">31/05/2023: um papo sobre preço de comida virou Zé × Maicon. 884 mensagens no dia, 228 só do Gruber.</p><p class="quote pop">Terminou com o Maicon publicando um "[RESUMO DA TRETA]".</p><p class="s">Menção honrosa: 05/02/2021, quando o Alan baniu o Zé e fechou com "13h e já tá tiltado".</p>`},
  {c:'c-g',h:`<span class="k">Desde 24 de maio de 2020</span><div class="big pop">213.962</div><p class="t">mensagens em 2.390 dias de grupo. O pódio de todos os tempos:</p><div class="grow"></div>${bars([['Alan',44065],['Gruber',41709],['Zé',36715],['Maicon',27291],['Louren',24106]])}`},
  {c:'c-pink',d:0,h:`${LEEK}<span class="k">Fim</span><div class="big pop">Até 2027</div><p class="t pop">E que o Outback finalmente aconteça.</p><button class="start pop" id="again">Ver de novo</button><p class="s" style="margin-top:auto">Contado a partir do export do WhatsApp, de 1º/01 a 09/12/2026. Áudios e Meta AI não entram.</p>`}
