@@ -115,6 +115,10 @@ html,body{height:100%;background:#060f22;color:var(--ink);font:16px/1.45 Archivo
 .leek{position:absolute;right:-30px;bottom:-20px;width:72%;pointer-events:none}
 .start{all:unset;cursor:pointer;margin-top:8px;align-self:flex-start;background:#fff;color:var(--g3);font-weight:800;padding:14px 22px;border-radius:999px}
 .hint{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:13px;opacity:.7}
+.idxh{margin-top:4px}
+.idx{display:flex;flex-wrap:wrap;gap:7px}
+.ix{font:inherit;font-size:13px;font-weight:700;color:inherit;text-decoration:none;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35)}
+.ix:active{transform:scale(.95)}
 .tap{position:absolute;inset:60px 0 0 0;z-index:4;display:flex}
 .tap div{height:100%}.tap .l{width:32%}.tap .r{flex:1}
 .on .pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.2) both}
@@ -172,7 +176,7 @@ const S=[
  {c:'c-g2',h:`<span class="k">Os dias mais falados</span><div class="mid pop">30 de agosto</div><p class="t">330 mensagens num domingo.</p>${bars([['30/08',330],['06/03',320],['14/04',251]],'')}`},
  {c:'c-g2',d:9,h:`<span class="k">A maior sequência do ano</span><div class="pop">${av('Louren','avbig')}</div><div class="big pop">20</div><p class="t">mensagens seguidas do Louren, em 22 de abril, contando a história do tio que sentou do lado dele no cinema pedindo dinheiro.</p><p class="s">Maior sequência de cada um em 2026:</p>${bars([['Louren',20],['Alan',18],['Gruber',16],['Maicon',14]])}`},
  {c:'c-g',h:`<span class="k">Desde 17 de abril de 2025</span><div class="big pop">29.174</div><p class="t">mensagens em 601 dias de grupo. O pódio de todos os tempos:</p>${bars([['Louren',7942],['Gruber',7464],['Maicon',7344],['Alan',6423]])}`},
- {c:'c-pink',d:0,h:`<span class="k">Fim</span><div class="big pop">Sábado tem?</div><p class="t pop">Até 2027, na mesa da Joy.</p><button class="start pop" id="again">Ver de novo</button><p class="s" style="margin-top:auto">Contado a partir do export do WhatsApp, de 1º/01 a 09/12/2026. Áudios e Meta AI não entram.</p>`}
+ {c:'c-pink',d:0,h:`<span class="k">Fim</span><div class="big pop">Sábado tem?</div><p class="t pop">Até 2027, na mesa da Joy.</p><p class="s idxh">Voltar para:</p><div class="idx pop"><a class="ix" href="#" data-k="Quem mais falou">Quem mais falou</a><a class="ix" href="#" data-k="O mês mais agitado">Mês</a><a class="ix" href="#" data-k="A hora do grupo">Hora</a><a class="ix" href="#" data-k="Maior sequência sem silêncio">213 dias</a><a class="ix" href="#" data-k="Encontros do ano">41 sábados</a><a class="ix" href="#" data-k="Fora da mesa">Fora da mesa</a><a class="ix" href="#" data-k="Prêmios do ano">Prêmios</a><a class="ix" href="#" data-k="Um mistério de 2026">Mistério</a><a class="ix" href="#" data-k="Palavras do ano">Palavras</a><a class="ix" href="#" data-k="A mensagem mais repetida">Mensagem repetida</a><a class="ix" href="#" data-k="Os dias mais falados">Dias mais falados</a><a class="ix" href="#" data-k="A maior sequência do ano">Maior sequência</a><a class="ix" href="#" data-k="Desde 17 de abril de 2025">Desde 2025</a></div><button class="start pop" id="again">Ver de novo</button><p class="s" style="margin-top:auto">Contado a partir do export do WhatsApp, de 1º/01 a 09/12/2026. Áudios e Meta AI não entram.</p>`}
 ];
 const box=document.getElementById('slides'),barsEl=document.getElementById('bars'),pp=document.getElementById('pp');
 box.innerHTML=S.map(s=>`<section class="slide ${s.c}"><div class="in">${s.h}</div></section>`).join('');
@@ -187,6 +191,7 @@ function show(i){
   document.getElementById('phone').dataset.t=S[cur].c;
   els.forEach((e,k)=>e.classList.toggle('on',k===cur));
   segs.forEach((s,k)=>{s.classList.toggle('done',k<cur);s.firstChild.style.width=k<cur?'100%':'0'});
+  document.querySelector('.tap').style.display=cur===S.length-1?'none':'';
   const e=els[cur];fit(e);setTimeout(()=>fit(e),400);
   e.querySelectorAll('.bar i,.cols i').forEach(x=>{x.style.transition='none';x.style.width=x.dataset.w?'0':'';x.style.height=x.dataset.h?'0':''});
   requestAnimationFrame(()=>requestAnimationFrame(()=>e.querySelectorAll('.bar i,.cols i').forEach(x=>{x.style.transition='';if(x.dataset.w)x.style.width=x.dataset.w+'%';if(x.dataset.h)x.style.height=x.dataset.h+'%'})));
@@ -210,7 +215,7 @@ const zone=(el,fn)=>{
 zone(document.getElementById('prev'),()=>show(cur-1));
 zone(document.getElementById('next'),()=>{if(cur<S.length-1)show(cur+1)});
 pp.addEventListener('click',e=>{e.stopPropagation();paused=!paused;setPP()});
-document.addEventListener('click',e=>{if(e.target.id==='go')show(1);if(e.target.id==='again'){paused=false;setPP();show(0)}});
+document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('.ix');if(x){e.preventDefault();const i=S.findIndex((t,k)=>k<S.length-1&&t.h.includes(x.dataset.k));if(i>=0){paused=false;setPP();show(i)}return}if(e.target.id==='go')show(1);if(e.target.id==='again'){paused=false;setPP();show(0)}});
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);if(e.key===' '){e.preventDefault();paused=!paused;setPP()}});
 document.querySelector('.tap').style.pointerEvents='auto';
 // os botões dos cartões de início e fim ficam acima da área de toque

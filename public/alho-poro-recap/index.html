@@ -128,6 +128,10 @@ html,body{height:100%;background:#07170a;color:var(--ink);font:16px/1.45 Archivo
 @media(prefers-reduced-motion:reduce){.on .leek{animation:none}}
 .start{all:unset;cursor:pointer;margin-top:8px;align-self:flex-start;background:#fff;color:var(--g3);font-weight:800;padding:14px 22px;border-radius:999px}
 .hint{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:13px;opacity:.7}
+.idxh{margin-top:4px}
+.idx{display:flex;flex-wrap:wrap;gap:7px}
+.ix{font:inherit;font-size:13px;font-weight:700;color:inherit;text-decoration:none;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35)}
+.ix:active{transform:scale(.95)}
 .tap{position:absolute;inset:60px 0 0 0;z-index:4;display:flex}
 .tap div{height:100%}.tap .l{width:32%}.tap .r{flex:1}
 .on .pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.2) both}
@@ -209,7 +213,7 @@ const S=[
  {c:'c-g2',d:10,h:`<span class="k">A mensagem mais repetida</span><div class="big pop">"sim"</div><p class="t">A mensagem inteira que mais apareceu no grupo em 2026.</p>${[["sim", "129×", "Alex (23) e Gruber (22)"], ["@Meta AI kkkkkkk", "128×", "todas do Louren"], ["mano", "63×", "Louren (23)"], ["pqp", "52×", "Maicon (19)"], ["mds", "44×", "Gruber (23)"], ["excelente", "39×", "Alan (14) e Gruber (13)"]].map(([t,n,w],i)=>`<div class="tp"><em>${i+1}</em><b>"${t}"</b><b>${n}</b><span>${w}</span></div>`).join('')}<p class="s">Sem contar o kkkk sozinho, que apareceu 1.049 vezes. Desde 2020: "sim" 1.315 vezes (323 do Zé), "@Zé Badarants" 171 e "hoje tem?" 170.</p>`},
  {c:'c-g2',d:9,h:`<span class="k">Hall da fama das tretas (desde 2020)</span><div class="peclogo pop"><img src="img/pecorino.png" alt="Logo do Pecorino Bar &amp; Trattoria"></div><svg class="pec pop" viewBox="0 50 220 100" aria-hidden="true"><ellipse cx="110" cy="132" rx="96" ry="12" fill="#000" opacity=".25"/><ellipse cx="110" cy="118" rx="98" ry="22" fill="#f4f1ea"/><ellipse cx="110" cy="114" rx="80" ry="15" fill="#e2ddd0"/><g class="wedge"><path d="M60 110 L150 64 L168 104 Z" fill="#f7d774"/><path d="M60 110 L168 104 L168 116 L60 122 Z" fill="#e9b949"/><path d="M150 64 L168 104 L168 116 L150 76 Z" fill="#c9952c"/><circle cx="118" cy="92" r="4" fill="#e9b949"/><circle cx="138" cy="98" r="3" fill="#e9b949"/><circle cx="100" cy="101" r="3" fill="#e9b949"/></g></svg><div class="mid pop">A treta do pecorino</div><p class="t">31/05/2023: um papo sobre preço de comida virou Zé × Maicon. 884 mensagens no dia, 228 só do Gruber.</p><p class="quote pop">Terminou com o Maicon publicando um "[RESUMO DA TRETA]".</p><p class="s">Menção honrosa: 05/02/2021, quando o Alan baniu o Zé e fechou com "13h e já tá tiltado".</p>`},
  {c:'c-g',h:`<span class="k">Desde 24 de maio de 2020</span><div class="big pop">213.962</div><p class="t">mensagens em 2.390 dias de grupo. O pódio de todos os tempos:</p>${bars([['Alan',44065],['Gruber',41709],['Zé',36715],['Maicon',27291],['Louren',24106]])}`},
- {c:'c-pink',d:0,h:`${leek('peek')}<span class="k">Fim</span><div class="big pop">Até 2027</div><p class="t pop">E que o Outback finalmente aconteça.</p><button class="start pop" id="again">Ver de novo</button><p class="s" style="margin-top:auto">Contado a partir do export do WhatsApp, de 1º/01 a 09/12/2026. Áudios e Meta AI não entram.</p>`}
+ {c:'c-pink',d:0,h:`<span class="k">Fim</span><div class="big pop">Até 2027</div><p class="t pop">E que o Outback finalmente aconteça.</p><p class="s idxh">Voltar para:</p><div class="idx pop"><a class="ix" href="#" data-k="Quem mais falou">Quem mais falou</a><a class="ix" href="#" data-k="O mês mais agitado">Mês</a><a class="ix" href="#" data-k="A hora do grupo">Hora</a><a class="ix" href="#" data-k="O dia mais caótico">Dia caótico</a><a class="ix" href="#" data-k="A metralhadora do ano">Metralhadora</a><a class="ix" href="#" data-k="Desde 2020 o nome mudou">Nomes do grupo</a><a class="ix" href="#" data-k="A guerra dos nomes">Guerra dos nomes</a><a class="ix" href="#" data-k="Recorde em jogo">Recorde de nome</a><a class="ix" href="#" data-k="Prêmios do ano">Prêmios</a><a class="ix" href="#" data-k="A trama paralela do Zé">Trama do Zé</a><a class="ix" href="#" data-k="Os sumidos de 2026">Sumidos</a><a class="ix" href="#" data-k="Encontros do ano">Rolês</a><a class="ix" href="#" data-k="O rolê que não aconteceu">Outback</a><a class="ix" href="#" data-k="Palavras do ano">Palavras</a><a class="ix" href="#" data-k="A mensagem mais repetida">Mensagem repetida</a><a class="ix" href="#" data-k="Hall da fama das tretas">Treta do pecorino</a><a class="ix" href="#" data-k="Desde 24 de maio de 2020">Desde 2020</a></div><button class="start pop" id="again">Ver de novo</button><p class="s" style="margin-top:auto">Contado a partir do export do WhatsApp, de 1º/01 a 09/12/2026. Áudios e Meta AI não entram.</p>`}
 ];
 const box=document.getElementById('slides'),barsEl=document.getElementById('bars'),pp=document.getElementById('pp');
 box.innerHTML=S.map(s=>`<section class="slide ${s.c}"><div class="in">${s.h}</div></section>`).join('');
@@ -224,6 +228,7 @@ function show(i){
   document.getElementById('phone').dataset.t=S[cur].c;
   els.forEach((e,k)=>e.classList.toggle('on',k===cur));
   segs.forEach((s,k)=>{s.classList.toggle('done',k<cur);s.firstChild.style.width=k<cur?'100%':'0'});
+  document.querySelector('.tap').style.display=cur===S.length-1?'none':'';
   const e=els[cur];fit(e);setTimeout(()=>fit(e),400);
   e.querySelectorAll('.bar i,.cols i').forEach(x=>{x.style.transition='none';x.style.width=x.dataset.w?'0':'';x.style.height=x.dataset.h?'0':''});
   requestAnimationFrame(()=>requestAnimationFrame(()=>e.querySelectorAll('.bar i,.cols i').forEach(x=>{x.style.transition='';if(x.dataset.w)x.style.width=x.dataset.w+'%';if(x.dataset.h)x.style.height=x.dataset.h+'%'})));
@@ -247,7 +252,7 @@ const zone=(el,fn)=>{
 zone(document.getElementById('prev'),()=>show(cur-1));
 zone(document.getElementById('next'),()=>{if(cur<S.length-1)show(cur+1)});
 pp.addEventListener('click',e=>{e.stopPropagation();paused=!paused;setPP()});
-document.addEventListener('click',e=>{if(e.target.id==='go')show(1);if(e.target.id==='again'){paused=false;setPP();show(0)}});
+document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('.ix');if(x){e.preventDefault();const i=S.findIndex((t,k)=>k<S.length-1&&t.h.includes(x.dataset.k));if(i>=0){paused=false;setPP();show(i)}return}if(e.target.id==='go')show(1);if(e.target.id==='again'){paused=false;setPP();show(0)}});
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);if(e.key===' '){e.preventDefault();paused=!paused;setPP()}});
 document.querySelector('.tap').style.pointerEvents='auto';
 // os botões dos cartões de início e fim ficam acima da área de toque
