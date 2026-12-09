@@ -36,7 +36,7 @@ html,body{height:100%;background:#060f22;color:var(--ink);font:16px/1.45 Archivo
 .s{font-size:14px;opacity:.8}
 .grow{flex:1}
 .rows{display:grid;gap:7px}
-.row{display:grid;grid-template-columns:6.2em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-weight:700;font-size:15px}
+.row{display:grid;grid-template-columns:7.6em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-weight:700;font-size:15px}
 .row .bar{height:20px;border-radius:10px;background:rgba(255,255,255,.18);overflow:hidden}
 .row .bar i{display:block;height:100%;width:0;border-radius:10px;background:currentColor;transition:width .9s cubic-bezier(.2,.8,.2,1)}
 .row .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -47,7 +47,7 @@ html,body{height:100%;background:#060f22;color:var(--ink);font:16px/1.45 Archivo
 .cols .pk i{background:var(--lime)}
 .cols span{font-size:11px;opacity:.75}
 .list{display:grid;gap:9px}
-.list div{display:grid;grid-template-columns:3.6em 1fr;gap:10px;border-top:2px solid rgba(255,255,255,.3);padding-top:7px;font-size:15px}
+.list div{display:grid;grid-template-columns:4.8em 1fr;gap:10px;border-top:2px solid rgba(255,255,255,.3);padding-top:7px;font-size:15px}
 .list b{font-variant-numeric:tabular-nums}
 .aw{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .aw div{background:rgba(0,0,0,.22);border-radius:14px;padding:11px 12px;display:grid;gap:1px}
@@ -70,6 +70,11 @@ html,body{height:100%;background:#060f22;color:var(--ink);font:16px/1.45 Archivo
 .c-pale{background:var(--pale);color:var(--g3)}.c-pale .row .bar{background:rgba(11,29,63,.12)}.c-pale .row.me{color:#d9540a}.c-pale .list div,.c-pale .names div,.c-pale .tp{border-color:rgba(11,29,63,.25)}.c-pale .tp em{color:#d9540a}.c-pale .chips span{background:rgba(11,29,63,.1)}.c-pale .chips span:nth-child(-n+3){background:var(--g3);color:#fff}.c-pale .quote{border-color:#d9540a}
 .phone[data-t=c-pale] .top{color:var(--g3)}.phone[data-t=c-pale] .bars i{background:rgba(11,29,63,.22)}.phone[data-t=c-pale] .bars i b{background:var(--g3)}.phone[data-t=c-pale] .top button{background:rgba(11,29,63,.12)}
 .sats{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.sats i{aspect-ratio:1;border-radius:6px;background:rgba(0,0,0,.25);display:block}.sats i.on{background:#fff}
+.nm{display:flex;align-items:center;gap:6px;min-width:0}
+.av{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.c-pale .av{box-shadow:0 0 0 2px rgba(11,29,63,.25)}
+.avbig{width:88px;height:88px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px #fff,0 10px 30px rgba(0,0,0,.3)}
+.aw .nm .av{width:26px;height:26px}
 .leek{position:absolute;right:-30px;bottom:-20px;width:72%;pointer-events:none}
 .start{all:unset;cursor:pointer;margin-top:8px;align-self:flex-start;background:#fff;color:var(--g3);font-weight:800;padding:14px 22px;border-radius:999px}
 .hint{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:13px;opacity:.7}
@@ -89,8 +94,11 @@ html,body{height:100%;background:#060f22;color:var(--ink);font:16px/1.45 Archivo
 </div></div>
 <script>
 {
+const HAS=['alan', 'maicon', 'gruber', 'louren'];
+const AVS={Alan:'alan',Alex:'alex',Arthur:'arthur',Daniel:'daniel',Ettore:'ettore',Maicon:'maicon',Gruber:'gruber',Louren:'louren',Pavam:'pavam','Zé':'ze'};
+const av=(n,c='av')=>AVS[n]&&HAS.includes(AVS[n])?`<img class="${c}" src="img/${AVS[n]}.jpg" alt="">`:'';
 const fmt=n=>Number(n).toLocaleString('pt-BR');
-const bars=(rows,me='Maicon')=>{const mx=Math.max(...rows.map(r=>r[1]));return `<div class="rows">${rows.map(([a,n])=>`<div class="row${a===me?' me':''}"><span>${a}</span><span class="bar"><i data-w="${(n/mx*100).toFixed(1)}"></i></span><span class="n">${fmt(n)}</span></div>`).join('')}</div>`;};
+const bars=(rows,me='Maicon')=>{const mx=Math.max(...rows.map(r=>r[1]));return `<div class="rows">${rows.map(([a,n])=>`<div class="row${a===me?' me':''}"><span class="nm">${av(a)}<span>${a}</span></span><span class="bar"><i data-w="${(n/mx*100).toFixed(1)}"></i></span><span class="n">${fmt(n)}</span></div>`).join('')}</div>`;};
 const cols=(arr,labs)=>{const mx=Math.max(...arr),pk=arr.indexOf(mx);return `<div class="cols">${arr.map((v,i)=>`<div class="${i===pk?'pk':''}"><i data-h="${Math.max(2,v/mx*100).toFixed(1)}"></i><span>${labs[i]}</span></div>`).join('')}</div>`;};
 const LEEK=`<svg class="leek" viewBox="0 0 400 300" aria-hidden="true"><g transform="rotate(-8 200 150)"><rect x="40" y="70" width="320" height="190" rx="10" fill="#0f3a85"/><rect x="40" y="60" width="320" height="190" rx="10" fill="#2a6ad6"/><rect x="48" y="68" width="304" height="174" rx="6" fill="none" stroke="#fff" stroke-width="5"/><line x1="200" y1="62" x2="200" y2="248" stroke="#fff" stroke-width="3"/><rect x="194" y="52" width="12" height="206" rx="4" fill="#0b1d3f" opacity=".85"/></g><ellipse cx="300" cy="250" rx="40" ry="10" fill="#000" opacity=".25"/><g transform="translate(250 170)"><circle cx="40" cy="-20" r="38" fill="#c9241f"/><circle cx="40" cy="-20" r="38" fill="none" stroke="#7d1410" stroke-width="5"/><rect x="34" y="14" width="13" height="58" rx="6" fill="#b37a3b"/></g><circle cx="110" cy="190" r="16" fill="#ff6b1a" stroke="#fff" stroke-width="3"/></svg>`;
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
@@ -99,14 +107,14 @@ const ALL=[];for(let d=new Date(2026,0,3);d<=new Date(2026,11,5);d.setDate(d.get
 const S=[
  {c:'c-g',d:0,h:`${LEEK}<span class="k pop">Retrospectiva 2026</span><div class="big pop">Pingas</div><p class="t pop">O ano do grupo em stories. Toque na direita para avançar e na esquerda para voltar. Segure para pausar.</p><button class="start pop" id="go">Começar</button>`},
  {c:'c-dark',h:`<span class="k">Em 2026 o grupo mandou</span><div class="big pop">23.280</div><div class="mid pop">mensagens</div><p class="t pop">Teve conversa em 338 dos 343 dias do ano. Dá umas 68 por dia, com só quatro pessoas.</p>`},
- {c:'c-pale',h:`<span class="k">Quem mais falou</span><div class="mid pop">Louren</div><p class="t">6.538 mensagens, 28% de tudo. Mas foi quase empate: ninguém passou de um terço.</p><div class="grow"></div>${bars([['Louren',6538],['Gruber',5996],['Maicon',5502],['Alan',5243]])}`},
+ {c:'c-pale',h:`<span class="k">Quem mais falou</span><div class="pop">${av('Louren','avbig')}</div><div class="mid pop">Louren</div><p class="t">6.538 mensagens, 28% de tudo. Mas foi quase empate: ninguém passou de um terço.</p><div class="grow"></div>${bars([['Louren',6538],['Gruber',5996],['Maicon',5502],['Alan',5243]])}`},
  {c:'c-pink',h:`<span class="k">O mês mais agitado</span><div class="big pop">março</div><p class="t">3.197 mensagens. Depois de setembro o ritmo caiu pela metade.</p><div class="grow"></div>${cols([2032,2579,3197,2447,1928,2251,2269,2249,1469,1185,1138,536],MES)}`},
  {c:'c-g2',h:`<span class="k">A hora do grupo</span><div class="big pop">17h</div><p class="t">O pico é às 17h, fim do expediente, e o dia preferido é sexta. De madrugada (0h às 5h) ainda saíram 1.158 mensagens.</p><div class="grow"></div>${cols([840,218,64,23,13,8,27,336,910,927,1295,1636,1623,1405,1342,1266,1195,1790,1745,1419,1286,1212,1332,1368],[...Array(24)].map((_,i)=>i%6?'':i+'h'))}`},
  {c:'c-g',h:`<span class="k">Maior sequência sem silêncio</span><div class="big pop">213 dias</div><p class="t pop">De 1º de janeiro a 1º de agosto, sete meses sem um único dia calado.</p>`},
  {c:'c-dark',d:11,h:`<span class="k">Encontros do ano</span><div class="big pop">41 sábados</div><p class="t">com pingas, de ${ALL.length} sábados até agora. Cada quadrado é um sábado de 2026.</p><div class="sats">${ALL.map(d=>`<i class="${SATS.includes(d)?'on':''}"></i>`).join('')}</div><p class="s">Fora o feriado de 12/10, que também teve pingas.</p>`},
  {c:'c-pink',d:9,h:`<span class="k">Fora da mesa</span><div class="mid pop">E ainda teve</div><div class="list">${[['07/06','Quermesse'],['19/06','Jogo da Copa na casa do Alan'],['28/06','Quermesse da Poli, o aniversário atrasado do Maicon']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`},
- {c:'c-g2',d:10,h:`<span class="k">Prêmios do ano (1/2)</span><div class="aw">${[['Quem mais puxa assunto','Alan','178 conversas começadas'],['Rei da mídia','Maicon','629 fotos e vídeos'],['Curador de links','Maicon','84 links'],['Quem mais ri','Alan','14,7% com kkk'],['Maior kkkk do ano','Gruber','95 letras k seguidas'],['Mais curioso','Louren','446 perguntas']].map(([a,b,c])=>`<div class="pop"><small>${a}</small><b>${b}</b><span>${c}</span></div>`).join('')}</div>`},
- {c:'c-g',d:10,h:`<span class="k">Prêmios do ano (2/2)</span><div class="aw">${[['Textão','Louren','36 caracteres por msg'],['Editor-chefe','Maicon','48 mensagens editadas'],['Responde tudo','Maicon','3.033 respostas em até 1h'],['Corujão (0h–5h)','Louren','424 msgs de madrugada'],['Madrugador (5h–9h)','Gruber','372 msgs cedinho'],['Risadas no ano','Todos','2.252 kkkk']].map(([a,b,c])=>`<div class="pop"><small>${a}</small><b>${b}</b><span>${c}</span></div>`).join('')}</div>`},
+ {c:'c-g2',d:10,h:`<span class="k">Prêmios do ano (1/2)</span><div class="aw">${[['Quem mais puxa assunto','Alan','178 conversas começadas'],['Rei da mídia','Maicon','629 fotos e vídeos'],['Curador de links','Maicon','84 links'],['Quem mais ri','Alan','14,7% com kkk'],['Maior kkkk do ano','Gruber','95 letras k seguidas'],['Mais curioso','Louren','446 perguntas']].map(([a,b,c])=>`<div class="pop"><small>${a}</small><b class="nm">${av(b)}${b}</b><span>${c}</span></div>`).join('')}</div>`},
+ {c:'c-g',d:10,h:`<span class="k">Prêmios do ano (2/2)</span><div class="aw">${[['Textão','Louren','36 caracteres por msg'],['Editor-chefe','Maicon','48 mensagens editadas'],['Responde tudo','Maicon','3.033 respostas em até 1h'],['Corujão (0h–5h)','Louren','424 msgs de madrugada'],['Madrugador (5h–9h)','Gruber','372 msgs cedinho'],['Risadas no ano','Todos','2.252 kkkk']].map(([a,b,c])=>`<div class="pop"><small>${a}</small><b class="nm">${av(b)}${b}</b><span>${c}</span></div>`).join('')}</div>`},
  {c:'c-pink',h:`<span class="k">Um mistério de 2026</span><div class="big pop">0</div><p class="t">vezes que o Maicon digitou "kkk" no grupo neste ano.</p><p class="quote pop">Em compensação, mandou 178 "hehe".</p>`},
  {c:'c-pale',d:9,h:`<span class="k">Palavras do ano</span><div class="mid pop">"gente"</div><div class="chips">${['gente','casa','tempo','jogo','osso','pingas','jogar','demais','foda','amanhã','bagulho','vish','chegar','hora','time'].map(w=>`<span>${w}</span>`).join('')}</div><div class="names">${[['Maicon','vish · oloko · hehe'],['Louren','gente · bagulho'],['Gruber','jogo · pingas · seloko'],['Alan','amanhã · osso · sehloko']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`},
  {c:'c-g2',h:`<span class="k">Os dias mais falados</span><div class="mid pop">30 de agosto</div><p class="t">330 mensagens num domingo.</p><div class="grow"></div>${bars([['30/08',330],['06/03',320],['14/04',251]],'')}`},
