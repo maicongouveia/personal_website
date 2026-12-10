@@ -2,3 +2,12 @@ RewriteEngine On
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www.maicongouveia.com.br [NC]
 RewriteRule (.*) https://maicongouveia.com.br/$1 [L,R=301]
+# Sem cache "às cegas": o navegador sempre pergunta ao servidor se o arquivo mudou
+# (resposta 304 rápida quando não mudou), então atualizações aparecem na hora.
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-cache, must-revalidate"
+  Header unset Expires
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive Off
+</IfModule>
