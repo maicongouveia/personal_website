@@ -149,8 +149,8 @@ html,body{height:100%;background:#1c0a07;color:var(--ink);font:16px/1.45 Archivo
 </div></div>
 <script>
 {
-const HAS=['maicon'];
-const AVS={Maicon:'maicon'};
+const HAS=['maicon','ary','luca','pai'];
+const AVS={Maicon:'maicon',Ary:'ary',Luca:'luca',Pai:'pai'};
 const COR={Ary:'#e0688f',Pai:'#2f6f8f',Mãe:'#8e5bb5',Luca:'#3f8f5a',Maicon:'#b5482c',Hugo:'#c98a1b'};
 const av=(n,c='av')=>AVS[n]&&HAS.includes(AVS[n])?`<img class="${c}" src="img/${AVS[n]}.jpg" alt="">`:(COR[n]?`<span class="${c} ini" style="background:${COR[n]}">${n[0]}</span>`:'');
 const fmt=n=>Number(n).toLocaleString('pt-BR');
