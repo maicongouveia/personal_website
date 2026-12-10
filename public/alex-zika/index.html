@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El zicador</title>
+<meta name="claude:search" content="Infográfico que conta, jogo a jogo, se a torcida de um amigo trouxe sorte ou azar para os times. Tem um gráfico de pizza com o placar geral, barras por time e por ano, a lista dos 31 jogos com o que ele disse e o resultado, e frases do grupo. Parece um placar de estádio à noite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: zoeira de amigos contada com seriedade de súmula esportiva
+   IDEA: o placar eletrônico de um estádio à noite, com a súmula do jogo embaixo
+   PICTURE: a pizza grande de sorte x azar, com a foto do Alex no centro como escudo
+   COLOUR and TYPE: noite de estádio (quase preto azulado), placar amarelo; Archivo condensada nos números
+   LAYOUT: placar no topo, pizza ao lado do veredito, depois por ano, por time, súmula completa e método */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f6f4ee,#0c1218);--card:light-dark(#ffffff,#101820);--ink:light-dark(#141a21,#eef1f4);--mute:light-dark(#5b6570,#9aa6b2);
+ --line:light-dark(#dcd8cc,#24303c);--lamp:light-dark(#b47b00,#ffd23f);
+ --s:light-dark(#257de0,#338ced);--a:light-dark(#f47230,#e76624);--e:light-dark(#00b894,#00a888)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2,.num{font-stretch:75%;font-weight:900;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:6px}
+p{margin:8px 0;max-width:68ch}.mute{color:var(--mute)}.small{font-size:13px}
+.board{background:#0a0f14;color:#eef1f4;border-bottom:4px solid #ffd23f}
+.board .band{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.board .mute{color:#9aa6b2}
+.score{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.score div{background:#141d26;border:1px solid #24303c;border-radius:10px;padding:10px 14px;min-width:96px}
+.score .num{font-size:clamp(40px,7vw,64px);color:#ffd23f;font-variant-numeric:tabular-nums}
+.score span{display:block;font-size:13px;color:#c5ced6}
+.key{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:baseline}
+.verdict{font-size:19px;font-weight:700;margin-top:14px;color:#fff}
+.fig{position:relative;aspect-ratio:1;max-width:440px;width:100%;margin:0 auto}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:#fff;color:#141a21;border-radius:8px;padding:6px 10px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:0;transition:opacity .12s;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}.row b{font-weight:700}.row .n{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute);white-space:nowrap}
+.bar{display:flex;gap:2px;height:22px}.bar i{display:block;height:100%;border-radius:4px}
+.bar i.s{background:var(--s)}.bar i.e{background:var(--e)}.bar i.a{background:var(--a)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:4px 0 10px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.d{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-weight:700;white-space:nowrap}
+.chip:before{content:"";width:10px;height:10px;border-radius:3px;background:currentColor}
+.chip.s{color:var(--s)}.chip.a{color:var(--a)}.chip.e{color:var(--e)}
+.chip b{color:var(--ink);font-weight:700}
+.q{font-style:italic}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.quotes blockquote{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:18px;font-weight:600;line-height:1.35}
+.quotes cite{display:block;margin-top:8px;font-size:13px;font-style:normal;color:var(--mute);font-weight:400}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.filters button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+@media(max-width:760px){.board .band{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:6.5em minmax(0,1fr) 4.6em}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.slice{transition:transform .15s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="board"><div class="band">
+ <div>
+  <p class="mute" style="margin:0 0 8px">Alho-poró · junho de 2025 a dezembro de 2026</p>
+  <h1>Sorte ou azar: 31 jogos com o Alex torcendo ou assistindo</h1>
+  <div class="score">
+   <div><span class="num" id="nS">14</span><span><i class="key" style="background:#338ced"></i>deu sorte</span></div>
+   <div><span class="num" id="nA">14</span><span><i class="key" style="background:#e76624"></i>deu azar</span></div>
+   <div><span class="num" id="nE">3</span><span><i class="key" style="background:#00a888"></i>empate</span></div>
+  </div>
+  <p class="verdict">Empate técnico. O "el zicador" deu exatamente tanta sorte quanto azar.</p>
+  <p class="mute">Mas o grupo tem razão sobre uma coisa: o Santos, time do coração dele, perdeu ou empatou em 6 dos 8 jogos que entraram na conta.</p>
+ </div>
+ <div class="fig" id="pieBox"><svg id="pie" role="img" aria-label="Pizza: 14 jogos de sorte, 14 de azar e 3 empates, de 31"></svg><div class="tip" id="tip"></div></div>
+</div></header>
+
+<section class="band">
+ <div class="grid2">
+  <div class="card">
+   <h2>2025 foi pé-frio, 2026 virou o jogo</h2>
+   <p class="mute">A fama pegou em agosto de 2025, na semana do Santos 0x6 Vasco. Em 2026 ele acertou mais do que errou.</p>
+   <div class="legend"><span><i class="key" style="background:var(--s)"></i>sorte</span><span><i class="key" style="background:var(--e)"></i>empate</span><span><i class="key" style="background:var(--a)"></i>azar</span></div>
+   <div id="byYear"></div>
+  </div>
+  <div class="card">
+   <h2>Quando ele não assiste, o time ganha</h2>
+   <p class="mute">Três vezes o Alex avisou que não ia ver o jogo. Nas três o time do grupo venceu:</p>
+   <div id="noWatch"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <h2>Por time</h2>
+ <p class="mute">Seleção dividida em três partes iguais. O Santos é a vítima preferida. O Palmeiras sai ganhando, 3 a 2.</p>
+ <div class="legend"><span><i class="key" style="background:var(--s)"></i>sorte</span><span><i class="key" style="background:var(--e)"></i>empate</span><span><i class="key" style="background:var(--a)"></i>azar</span></div>
+ <div class="card" id="byTeam"></div>
+</section>
+
+<section class="band">
+ <h2>A súmula: os 31 jogos</h2>
+ <p class="mute">"Torceu" é quando ele disse pra quem torcia ou cravou o resultado. "Assistiu" é quando ele só estava vendo e o grupo cobrou a zica.</p>
+ <div class="filters" role="group" aria-label="Filtrar jogos">
+  <button data-f="all" aria-pressed="true">Todos (31)</button>
+  <button data-f="s" aria-pressed="false">Sorte</button>
+  <button data-f="a" aria-pressed="false">Azar</button>
+  <button data-f="e" aria-pressed="false">Empate</button>
+ </div>
+ <div class="card" style="padding:4px 8px"><table class="stack"><thead><tr><th>Data</th><th>Jogo</th><th>Como</th><th>O que aconteceu</th><th>Veredito</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+
+<section class="band">
+ <h2>O grupo falou</h2>
+ <div class="quotes" id="quotes"></div>
+</section>
+
+<section class="band small mute">
+ <h2 style="font-size:24px;color:var(--ink)">Como contei</h2>
+ <p>Li o export do WhatsApp do Alho-poró de 2020 a 09/12/2026 atrás de toda mensagem que liga o Alex a um jogo: ele dizendo pra quem torce, cravando placar, ou o grupo cobrando que ele estava assistindo. As menções começam de verdade em junho de 2025.</p>
+ <p>Sorte é quando o time pra quem ele torceu (ou o time do grupo, quando ele só assistiu) ganhou ou conseguiu o que ele pediu. Azar é derrota ou o time tomando gol com ele vendo. Empate é empate. O resultado vem das próprias mensagens; os placares de México 2x0 África do Sul, Brasil 1x1 Marrocos e Brasil 1x2 Noruega foram conferidos em sites de notícia.</p>
+ <p>Ficaram de fora jogos em que o resultado não aparece claro nas mensagens (como 08/02 e 15/03/2026) e brincadeiras sem jogo real. Em 23/05/2026 o time não aparece na conversa, só a virada.</p>
+</section>
+
+<script>
+{
+const G=[
+['28/06/25','Palmeiras x Botafogo','Mundial de Clubes','torceu','"comecei ver aqui pra torcer"','Palmeiras venceu na prorrogação','s','Palmeiras'],
+['10/08/25','Santos x Cruzeiro','Brasileirão','assistiu','"to sentindo que vai sair gol daqui a pouco"','Cruzeiro marcou com ele vendo; o Santos só fez gol depois que ele fechou o jogo','a','Santos'],
+['17/08/25','Santos x Vasco','Brasileirão','assistiu','Alan: "alex ta zicando o peixao certeza"','Santos 0x6 Vasco','a','Santos'],
+['31/08/25','Corinthians x Palmeiras','Brasileirão','torceu','"vou torcer pro Corinthians"','Palmeiras venceu, com gol do Vitor Roque','a','Corinthians'],
+['05/10/25','Santos','Brasileirão','assistiu','Entrou no Discord pra ver o jogo','O Santos tomou o terceiro gol logo em seguida','a','Santos'],
+['14/10/25','Brasil x Japão','Amistoso','torceu','"Tô aqui torcendo. Brasil vai virar"','Japão virou e ganhou de 3x2','a','Seleção'],
+['20/10/25','Santos x Vitória','Brasileirão','torceu','"Meu coração está torcendo pelo santos"','Gol do Vitória de pênalti, "quase o rebaixamento"','a','Santos'],
+['22/10/25','Flamengo x Racing','Libertadores','torceu','"Estou torcendo pro flamengo"','Flamengo venceu','s','Flamengo'],
+['26/10/25','Palmeiras','Brasileirão','torceu','"torcendo muiito pelo palmeiras"','Não deu: Gruber resumiu com "Torceu pouco"','a','Palmeiras'],
+['30/10/25','Palmeiras x LDU','Semi da Libertadores','torceu','"estarei torcendo pro palmeiras. hoje ele ganha!"','Palmeiras virou a semi e foi pra final','s','Palmeiras'],
+['01/11/25','Santos','Brasileirão','assistiu','Daniel: "pensei: Alex deve estar assistindo"','Santos saiu perdendo e empatou','e','Santos'],
+['18/11/25','Brasil x Tunísia','Amistoso','torceu','"nada tira a vitória do brasil hoje"','1x1, e o gol saiu quando ele parou de ver','e','Seleção'],
+['19/11/25','Santos x Mirassol','Brasileirão','torceu','Cravou 2x1 pro Santos','Santos 1x0, gol do Neymar','s','Santos'],
+['28/11/25','Santos','Brasileirão','assistiu','Louren: "Neymar salvando o peixão. Obrigado @Alex"','Santos venceu','s','Santos'],
+['29/11/25','Palmeiras x Flamengo','Final da Libertadores','assistiu','Gruber: "verdão precisa da sua torcida"','Palmeiras perdeu a final','a','Palmeiras'],
+['17/12/25','Flamengo x PSG','Intercontinental','torceu','"eu to torcendo pra ir para os penalts"','Foi pros pênaltis, como ele pediu','s','Flamengo'],
+['28/02/26','Corinthians','Semi do Paulistão','assistiu','"agora que vc lembrou vou assistir"','Corinthians passou pra final','s','Corinthians'],
+['18/03/26','Santos','Brasileirão','torceu','Disse que o Santos ia ganhar','Gol contra e pedido de desculpas ao Alan','a','Santos'],
+['31/03/26','Brasil x Croácia','Amistoso','assistiu','O grupo pediu pra ele ver o pênalti','Gol e vitória: "ontem foi um dia atípico"','s','Seleção'],
+['23/05/26','Jogo não identificado','—','torceu','"To torcendo aqui"','O time tomou a virada','a','Outros'],
+['06/06/26','Brasil','Amistoso','torceu','"vai ser 4x1 pra o Brasil"','Brasil venceu, mas não de 4x1','s','Seleção'],
+['11/06/26','México x África do Sul','Abertura da Copa','torceu','"torcendo para México aqui"','México 2x0','s','Outros'],
+['13/06/26','Brasil x Marrocos','Copa do Mundo','assistiu','Viu do banheiro do restaurante','1x1, e o Daniel: "Zicou os caras"','e','Seleção'],
+['05/07/26','Brasil x Noruega','Oitavas da Copa','assistiu','Daniel: "Desliga a tv aí rapidão pra gente testar uma coisa"','Brasil 1x2, eliminado: "Achamos o culpado"','a','Seleção'],
+['14/07/26','França','Semi da Copa','torceu','"hoje é torcer pra França?"','França eliminada. Louren: "OBRIGADO @Alex"','a','Outros'],
+['15/07/26','Argentina','Semi da Copa','torceu','"Eu vou torcer contra a Argentina"','A Argentina ganhou','a','Outros'],
+['23/08/26','Chapecoense x São Paulo','Brasileirão','torceu','"tenho certeza que o SÃO PAULO vai virar !!!"','Não virou: "quase que a rodada foi perfeita ein alex"','a','São Paulo'],
+['03/10/26','São Paulo','—','torceu','"São Paulo vai ganhar"','Ganhou: "aconteceu o que eu falei, sempre acreditei"','s','São Paulo'],
+['10/10/26','São Paulo x Vitória','Brasileirão','torceu','"sáo paulo vai ganhar certeza"','São Paulo venceu','s','São Paulo'],
+['31/10/26','Corinthians','Final da Libertadores feminina','assistiu','"Comecei ver agora"','Corinthians campeão','s','Corinthians'],
+['28/11/26','Palmeiras','Final da Libertadores','torceu','"to guardando toda minha torcida para o dia 28"','Palmeiras campeão (ele dormiu no meio)','s','Palmeiras']
+];
+const NAME={s:'Sorte',a:'Azar',e:'Empate'};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cnt=l=>({s:l.filter(g=>g[6]==='s').length,e:l.filter(g=>g[6]==='e').length,a:l.filter(g=>g[6]==='a').length});
+const tot=cnt(G);
+nS.textContent=tot.s;nA.textContent=tot.a;nE.textContent=tot.e;
+const row=(lab,c)=>{const n=c.s+c.e+c.a;return `<div class="row"><b>${esc(lab)}</b><div class="bar" title="${c.s} sorte, ${c.e} empate, ${c.a} azar">${['s','e','a'].filter(k=>c[k]).map(k=>`<i class="${k}" style="flex:${c[k]}"></i>`).join('')}</div><span class="n">${c.s}·${c.e}·${c.a}</span></div>`};
+byYear.innerHTML=[['2025',G.filter(g=>g[0].endsWith('/25'))],['2026',G.filter(g=>g[0].endsWith('/26'))]].map(([y,l])=>row(y,cnt(l))).join('')+'<p class="small mute">Números: sorte · empate · azar</p>';
+const teams=['Santos','Seleção','Palmeiras','Corinthians','São Paulo','Flamengo','Outros'];
+byTeam.innerHTML=teams.map(t=>row(t,cnt(G.filter(g=>g[7]===t)))).join('')+'<p class="small mute">Números: sorte · empate · azar. "Outros" reúne México, França, Argentina e o jogo não identificado.</p>';
+noWatch.innerHTML=[['03/12/25','Santos x Juventude','"Acabou a era alex comentarista de futebol"','Santos meteu 3'],['14/12/25','Corinthians, final da Copa do Brasil','"não vou ver o jogo"','Corinthians campeão nos pênaltis: "Mais um dia de vida pro Alex"'],['19/04/26','Santos x Fluminense','"juro que não assisti esse 3x2"','Santos venceu por 3x2']].map(r=>`<div class="row" style="grid-template-columns:5.2em minmax(0,1fr)"><span class="mute small">${r[0]}</span><span><b>${esc(r[1])}</b><br><span class="q small">${esc(r[2])}</span><br><span class="small">${esc(r[3])}</span></span></div>`).join('');
+const draw=f=>{tb.innerHTML=G.filter(g=>f==='all'||g[6]===f).map(g=>`<tr><td class="d">${g[0]}</td><td><b>${esc(g[1])}</b><br><span class="small mute">${esc(g[2])}</span></td><td>${g[3]==='torceu'?'Torceu':'Assistiu'}<br><span class="q small">${esc(g[4])}</span></td><td>${esc(g[5])}</td><td><span class="chip ${g[6]}"><b>${NAME[g[6]]}</b></span></td></tr>`).join('')};
+draw('all');
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f)}));
+quotes.innerHTML=[['Parabéns @Alex, el zicador! Tudo de bom pra você hoje e sempre','Louren e Maicon, no aniversário dele, 30/07/26'],['Impressionante que só ganha os time que o Alex não torce','Louren, 15/07/26'],['Eu to começando a desconfiar que torcer não altera o resultado','Alex, 07/12/25'],['Se o Palmeiras perder vc tem poderes zicadores. Se o Palmeiras ganhar vc é palmeirense','Louren, 28/11/26'],['falta 161 dias pra eu poder voltar ver jogo do santos','Alex, 25/10/26'],['Achamos o culpado','Daniel, Brasil x Noruega, 05/07/26']].map(q=>`<blockquote>"${esc(q[0])}"<cite>${esc(q[1])}</cite></blockquote>`).join('');
+const S=[['s',tot.s,'Deu sorte'],['a',tot.a,'Deu azar'],['e',tot.e,'Empate']];
+const css=getComputedStyle(document.documentElement);
+const pie=document.getElementById('pie'),box=document.getElementById('pieBox'),tip=document.getElementById('tip');
+const drawPie=()=>{const W=box.clientWidth,H=box.clientHeight,cx=W/2,cy=H/2,r=Math.min(W,H)/2-6,N=tot.s+tot.a+tot.e;let a0=-Math.PI/2,out='';
+ const col={s:'#338ced',a:'#e76624',e:'#00a888'};
+ S.forEach(([k,v,lab])=>{const a1=a0+v/N*2*Math.PI,lg=a1-a0>Math.PI?1:0,p=(a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)],[x0,y0]=p(a0),[x1,y1]=p(a1),m=(a0+a1)/2,lr=r*.7,lx=cx+lr*Math.cos(m),ly=cy+lr*Math.sin(m),pct=Math.round(v/N*100);
+  out+=`<path class="slice" data-k="${k}" data-t="${lab}: ${v} jogos (${pct}%)" d="M${cx},${cy}L${x0},${y0}A${r},${r} 0 ${lg} 1 ${x1},${y1}Z" fill="${col[k]}" stroke="#0a0f14" stroke-width="3"/>`;
+  if(v/N>.06)out+=`<text x="${lx}" y="${ly-6}" text-anchor="middle" fill="#fff" font-weight="900" font-stretch="75%" font-size="${Math.max(18,r*.17)}" style="pointer-events:none">${v}</text><text x="${lx}" y="${ly+Math.max(14,r*.1)}" text-anchor="middle" fill="#fff" font-size="${Math.max(12,r*.065)}" font-weight="700" style="pointer-events:none">${lab.replace('Deu ','')} · ${pct}%</text>`;
+  a0=a1});
+ const ar=r*.2;out+=`<clipPath id="cp"><circle cx="${cx}" cy="${cy}" r="${ar}"/></clipPath><circle cx="${cx}" cy="${cy}" r="${ar+4}" fill="#0a0f14"/><image href="data:image/jpeg;base64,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" x="${cx-ar}" y="${cy-ar}" width="${ar*2}" height="${ar*2}" clip-path="url(#cp)" preserveAspectRatio="xMidYMid slice"/>`;
+ pie.innerHTML=out;
+ pie.querySelectorAll('.slice').forEach(s=>{s.addEventListener('pointermove',e=>{const b=box.getBoundingClientRect();tip.textContent=s.dataset.t;tip.style.left=(e.clientX-b.left+12)+'px';tip.style.top=(e.clientY-b.top+12)+'px';tip.style.opacity=1});s.addEventListener('pointerleave',()=>tip.style.opacity=0)})};
+const ro=new ResizeObserver(drawPie);ro.observe(box);
+}
+</script>
+</body>
+</html>
