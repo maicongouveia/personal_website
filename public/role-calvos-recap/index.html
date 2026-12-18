@@ -147,8 +147,8 @@ html,body{height:100%;background:#170815;color:var(--ink);font:16px/1.45 Archivo
 </div></div>
 <script>
 {
-const AVS={};
-const HAS=[];
+const AVS={Michael:'michael',Murilo:'murilo',Juan:'juan',Smurf:'smurf',Maicon:'maicon'};
+const HAS=Object.values(AVS);
 const COR={Michael:'#b5482a',Murilo:'#2f6f8f',Juan:'#3f8f5a',Smurf:'#3d6fd1',Maicon:'#8a6d1f'};
 const av=(n,c='av')=>AVS[n]&&HAS.includes(AVS[n])?`<img class="${c}" src="img/${AVS[n]}.jpg" alt="">`:(COR[n]?`<span class="${c} ini" style="background:${COR[n]}">${n[0]}</span>`:'');
 const fmt=n=>Number(n).toLocaleString('pt-BR');
